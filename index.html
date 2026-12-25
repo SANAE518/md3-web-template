@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="blue" data-ui="md3">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Design 3 网页模板</title>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./css/md3-tokens.css">
+<link rel="stylesheet" href="./css/md3-components.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ==================== 顶部应用栏 ==================== -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn ripple" id="btnNav" aria-label="菜单或返回">
+      <span class="ms" id="navIcon">menu</span>
+    </button>
+    <div class="topbar-titles">
+      <div class="topbar-title" id="topTitle">MD3 Studio</div>
+      <div class="topbar-sub" id="topSub" style="display:none"></div>
+    </div>
+    <div class="topbar-actions" id="topActions">
+      <button class="topbar-chip ripple" data-page="subscriptions" title="订阅更新">
+        <span class="ms">notifications</span><span class="lbl">订阅</span>
+      </button>
+      <button class="icon-btn ripple" data-page="upload" title="图片反搜 / 文件识别">
+        <span class="ms">image_search</span>
+      </button>
+      <button class="icon-btn tonal ripple" data-page="search" title="高级搜索">
+        <span class="ms">search</span>
+      </button>
+      <button class="icon-btn ripple" id="btnThemeTop" title="切换深浅主题">
+        <span class="ms" id="themeTopIcon">dark_mode</span>
+      </button>
+      <button class="icon-btn ripple" id="btnMore" aria-label="更多操作">
+        <span class="ms">more_horiz</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 主内容页面栈 ==================== -->
+  <main class="content" id="content">
+
+    <!-- 1. 发现与组件概览 (参考 135613 / 135637) -->
+    <section class="page active" id="page-discover" data-root="1" data-nav="discover" data-title="MD3 Studio">
+      <div class="tabs-bar" id="discoverTabs">
+        <button class="tab-btn active" data-cat="all">全部</button>
+        <button class="tab-btn" data-cat="ui">界面规范</button>
+        <button class="tab-btn" data-cat="media">媒体画廊</button>
+        <button class="tab-btn" data-cat="docs">文档工具</button>
+        <button class="tab-btn" data-cat="plugin">扩展插件</button>
+        <button class="tabs-tail ripple" data-page="modules">全部模块 <span class="ms" style="font-size:18px">chevron_right</span></button>
+      </div>
+      <div class="wrap wide">
+        <!-- 快捷样例入口 -->
+        <div class="quick-portal">
+          <button class="portal-pill ripple" data-page="appearance"><span class="ms">palette</span>外观与 9 色动态主题</button>
+          <button class="portal-pill ripple" data-page="service"><span class="ms">tune</span>轮廓表单配置</button>
+          <button class="portal-pill ripple" data-page="upload"><span class="ms">image_search</span>拖拽上传与多选芯片</button>
+          <button class="portal-pill ripple" data-page="search"><span class="ms">manage_search</span>筛选栏与复选弹窗</button>
+          <button class="portal-pill ripple" data-page="subscriptions"><span class="ms">notifications_active</span>订阅与弹窗下拉</button>
+          <button class="portal-pill ripple" data-page="downloads"><span class="ms">download</span>空状态视图</button>
+          <button class="portal-pill ripple" id="btnToggleSkel"><span class="ms">blur_on</span><span id="skelBtnTxt">预览骨架屏</span></button>
+        </div>
+
+        <div id="discoverFeed"></div>
+      </div>
+    </section>
+
+    <!-- 2. 文件管理器 (左侧分类与目录树 + 右侧文件视图 + 右键二级菜单) -->
+    <section class="page" id="page-files" data-root="1" data-nav="files" data-title="/workspace/project/" data-sub="文件夹: 10 · 文件: 3 · 已用 429.80G / 459.83G">
+      <div class="files-rail-scrim" id="filesRailScrim"></div>
+      <aside class="files-rail" id="filesRail" aria-label="资源分类与目录侧边栏">
+        <div class="files-rail-head">
+          <div class="drawer-brand"><b>资源分类与目录</b></div>
+          <button class="icon-btn ripple" id="fileCloseRail" style="width:36px;height:36px" title="收起侧边栏" aria-label="收起"><span class="ms">close</span></button>
+        </div>
+        <div class="files-rail-body" id="filesRailBody">
+          <div class="ftree-sec" style="padding-top:2px">资源类别</div>
+          <div class="files-cats" id="filesCats">
+            <button class="fcat-pill active ripple" type="button" data-fcat="all">文件</button>
+            <button class="fcat-pill ripple" type="button" data-fcat="img">图片</button>
+            <button class="fcat-pill ripple" type="button" data-fcat="audio">音频</button>
+            <button class="fcat-pill ripple" type="button" data-fcat="video">视频</button>
+            <button class="fcat-pill ripple" type="button" data-fcat="reverse">逆向</button>
+            <button class="fcat-pill ripple" type="button" data-fcat="code">代码</button>
+          </div>
+          <div class="ftree-div"></div>
+          <div class="files-tree-body" id="filesTreeBody"></div>
+        </div>
+      </aside>
+      <div class="files-toolbar">
+        <div class="files-toolbar-grp">
+          <button class="icon-btn ripple" id="fileToggleRail" style="width:36px;height:36px" title="分类与目录侧边栏" aria-label="分类与目录"><span class="ms">menu</span></button>
+          <button class="strip-btn ripple" id="fileBack"><span class="ms">chevron_left</span>后退</button>
+          <button class="strip-btn ripple" id="fileUp"><span class="ms">arrow_upward</span>上级</button>
+          <button class="strip-btn ripple" data-dialog="dlgNewItem"><span class="ms">create_new_folder</span>新建</button>
+          <button class="strip-btn ripple" id="fileToggleMulti"><span class="ms">checklist</span><span id="multiLbl">多选</span></button>
+        </div>
+        <div class="files-toolbar-grp files-toolbar-right">
+          <div class="search-bar files-filter-bar">
+            <span class="ms">search</span>
+            <input id="fileFilterInput" type="text" placeholder="在当前列表过滤...">
+          </div>
+          <button class="strip-btn ripple" id="fileDownloadBar"><span class="ms">download</span>下载</button>
+          <button class="strip-btn ripple" id="filePasteBar" style="display:none"><span class="ms">content_paste</span><span id="pasteBarLbl">粘贴</span></button>
+          <button class="strip-btn ripple" id="fileToggleView"><span class="ms" id="viewIcon">grid_view</span><span id="viewLbl">网格视图</span></button>
+          <button class="strip-btn ripple" id="fileSort" data-sheet="fileSort"><span class="ms">sort</span><span id="sortLbl">排序方式</span></button>
+          <button class="strip-btn ripple" id="fileHidden"><span class="ms">visibility</span><span id="hiddenLbl">显示隐藏</span></button>
+        </div>
+      </div>
+      <!-- 多选批量操作栏 -->
+      <div class="batch-bar" id="fileBatchBar">
+        <div class="batch-grp">
+          <span class="batch-count" id="batchCount">已选 0 项</span>
+          <button class="strip-btn ripple" id="batchSelAll"><span class="ms">select_all</span><span id="batchSelAllLbl">全选</span></button>
+          <button class="strip-btn ripple" id="batchInvert"><span class="ms">flip</span>反选</button>
+        </div>
+        <div class="batch-grp">
+          <button class="strip-btn ripple" id="batchDownload"><span class="ms">download</span>下载</button>
+          <button class="strip-btn ripple" id="batchCopy"><span class="ms">content_copy</span>复制</button>
+          <button class="strip-btn ripple" id="batchCut"><span class="ms">content_cut</span>剪切</button>
+          <button class="strip-btn ripple" id="batchFav"><span class="ms">star</span>收藏</button>
+          <button class="strip-btn danger-btn ripple" id="batchDelete"><span class="ms">delete</span>删除</button>
+          <button class="strip-btn ripple" id="batchDone"><span class="ms">close</span>完成</button>
+        </div>
+      </div>
+      <div class="files-workspace" id="filesWorkspace">
+        <div class="pane focused" id="paneL">
+          <div class="pane-header"><div class="pane-path" id="pathL"></div><span id="cntL">0 项</span></div>
+          <div class="pane-list" id="listL"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 模块管理 (参考 135414 / 135426，带线性进度条与拖拽排序) -->
+    <section class="page" id="page-modules" data-root="1" data-nav="modules" data-title="模块管理">
+      <div class="linear-progress" id="modProgress"><i id="modProgressBar"></i></div>
+      <div class="wrap wide">
+        <div class="search-bar" style="margin-top:6px">
+          <span class="ms">search</span>
+          <input id="modSearch" type="text" placeholder="搜索模块名称、分类或功能说明...">
+        </div>
+        <div class="tabs-bar" style="padding:0;margin-top:8px" id="modTabs">
+          <button class="tab-btn active" data-mcat="all">全部</button>
+          <button class="tab-btn" data-mcat="core">核心组件</button>
+          <button class="tab-btn" data-mcat="media">媒体解析</button>
+          <button class="tab-btn" data-mcat="sync">云端同步</button>
+          <button class="tab-btn" data-mcat="ai">智能服务</button>
+        </div>
+        <div class="action-strip" style="padding:12px 0 4px">
+          <button class="btn-tonal ripple" id="btnUpdateAll"><span class="ms" style="font-size:18px">system_update_alt</span><span id="updCountLbl">更新全部 (5)</span></button>
+          <button class="strip-btn ripple" id="btnCheckUpd"><span class="ms">refresh</span>检查更新</button>
+          <button class="strip-btn ripple" id="btnModMulti"><span class="ms">checklist</span><span id="modMultiLbl">批量操作</span></button>
+          <button class="strip-btn ripple" data-page="settings"><span class="ms">tune</span>模块设置</button>
+        </div>
+        <!-- 模块多选批量操作栏（图一样式：左侧复选框 + 右侧拖拽手柄 + 批量操作） -->
+        <div class="batch-bar" id="modBatchBar" style="margin:8px 0 4px">
+          <div class="batch-grp">
+            <span class="batch-count" id="modBatchCount">已选 0 项</span>
+            <button class="strip-btn ripple" id="modSelAll"><span class="ms">select_all</span><span id="modSelAllLbl">全选</span></button>
+          </div>
+          <div class="batch-grp">
+            <button class="strip-btn ripple" id="modBatchOn"><span class="ms">toggle_on</span>启用</button>
+            <button class="strip-btn ripple" id="modBatchOff"><span class="ms">toggle_off</span>停用</button>
+            <button class="strip-btn danger-btn ripple" id="modBatchDel"><span class="ms">delete</span>删除</button>
+            <button class="strip-btn ripple" id="modBatchDone"><span class="ms">close</span>完成</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--md-on-surface-variant);margin:6px 2px 10px">点击「批量操作」进入多选模式；拖动右侧「=」手柄可随时调整顺序。</p>
+        <div class="mod-list" id="modList"></div>
+      </div>
+    </section>
+
+    <!-- 4. 我的 / 设置中心入口 (参考 135421) -->
+    <section class="page" id="page-profile" data-root="1" data-nav="profile" data-title="我的">
+      <div class="wrap">
+        <div class="sec-label">使用</div>
+        <div class="group-card">
+          <div class="g-row ripple" data-page="appearance">
+            <div class="g-icon"><span class="ms">palette</span></div>
+            <div class="g-text"><div class="g-title">外观</div><div class="g-sub" id="appearanceSummary">浅色 · 蓝色主题</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="settings">
+            <div class="g-icon"><span class="ms">tune</span></div>
+            <div class="g-text"><div class="g-title">常规与底栏设置</div><div class="g-sub">桌面图标、下边距、缩略图与列表偏好</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="service">
+            <div class="g-icon"><span class="ms">smart_toy</span></div>
+            <div class="g-text"><div class="g-title">AI 服务设置</div><div class="g-sub">兼容 OpenAI 接口、模型与参数配置</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="upload">
+            <div class="g-icon"><span class="ms">image_search</span></div>
+            <div class="g-text"><div class="g-title">图片反搜与文件识别</div><div class="g-sub">多引擎识图与来源查找</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="downloads">
+            <div class="g-icon"><span class="ms">download</span></div>
+            <div class="g-text"><div class="g-title">收藏与下载管理</div><div class="g-sub">离线归档与本地文件导入</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="subscriptions">
+            <div class="g-icon"><span class="ms">notifications</span></div>
+            <div class="g-text"><div class="g-title">订阅更新</div><div class="g-sub">定时轮询与更新通知</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+
+        <div class="sec-label">连接与隐私</div>
+        <div class="group-card">
+          <div class="g-row ripple" data-page="storage">
+            <div class="g-icon"><span class="ms">hard_drive</span></div>
+            <div class="g-text"><div class="g-title">存储空间</div><div class="g-sub" id="storageQuickSub">缓存 210 kB · 路径管理</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="privacy">
+            <div class="g-icon"><span class="ms">verified_user</span></div>
+            <div class="g-text"><div class="g-title">隐私与安全</div><div class="g-sub">无痕模式、应用锁与封面模糊</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="thanks">
+            <div class="g-icon"><span class="ms">group</span></div>
+            <div class="g-text"><div class="g-title">特别鸣谢</div><div class="g-sub">社区贡献者与测试反馈列表</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="about">
+            <div class="g-icon"><span class="ms">info</span></div>
+            <div class="g-text"><div class="g-title">关于</div><div class="g-sub">MD3 Studio v2.0.0 · 更新与许可</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 外观设置子页 (学习图二：主题色分类标题 + 可折叠三色圆盘配色卡片) -->
+    <section class="page" id="page-appearance" data-title="外观">
+      <div class="wrap">
+        <div class="sec-label">外观</div>
+        <div class="group-card">
+          <div class="card-acc-head ripple" data-card-collapse="themeAccBody">
+            <span class="ms acc-ico">palette</span>
+            <div class="g-text">
+              <div class="g-title">主题</div>
+              <div class="g-sub" id="themeCardSub">浅色 · 蓝色</div>
+            </div>
+            <span class="ms acc-chev">expand_less</span>
+          </div>
+          <div class="card-acc-body" id="themeAccBody">
+            <div style="font-size:12.5px;font-weight:600;color:var(--md-on-surface-variant);margin-bottom:8px">界面风格</div>
+            <div class="chip-row" style="margin-bottom:14px">
+              <button class="chip selected ripple" data-set-ui="md3"><span class="ms chk">check</span>默认主题</button>
+              <button class="chip ripple" data-set-ui="classic"><span class="ms chk">check</span>旧版主题</button>
+            </div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--md-on-surface-variant);margin-bottom:8px">明暗模式</div>
+            <div class="chip-row" id="themeChips">
+              <button class="chip ripple" data-set-theme="system"><span class="ms chk">check</span>跟随系统</button>
+              <button class="chip selected ripple" data-set-theme="light"><span class="ms chk">check</span>浅色</button>
+              <button class="chip ripple" data-set-theme="dark"><span class="ms chk">check</span>深色</button>
+            </div>
+            <div class="tri-swatch-grid" id="swatchGrid">
+              <button class="tri-swatch" data-set-accent="teal" aria-label="青绿">
+                <span class="tri-wheel" style="--c-top:#8DD7B8;--c-bl:#0B5C47;--c-br:#355666"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">青绿</span>
+              </button>
+              <button class="tri-swatch active" data-set-accent="blue" aria-label="蓝色">
+                <span class="tri-wheel" style="--c-top:#A8C7FA;--c-bl:#1E4E8C;--c-br:#58496B"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">蓝色</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="purple" aria-label="紫色">
+                <span class="tri-wheel" style="--c-top:#D5BBFC;--c-bl:#5E3B94;--c-br:#733952"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">紫色</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="amber" aria-label="琥珀">
+                <span class="tri-wheel" style="--c-top:#F0BE5C;--c-bl:#6D4B06;--c-br:#3B5439"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">琥珀</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="green" aria-label="绿色">
+                <span class="tri-wheel" style="--c-top:#A1D48A;--c-bl:#2E5A1E;--c-br:#0F5856"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">绿色</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="sanae" aria-label="早苗">
+                <span class="tri-wheel" style="--c-top:#A6DB6B;--c-bl:#4E8F1F;--c-br:#355718"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">早苗</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="cyan" aria-label="青色">
+                <span class="tri-wheel" style="--c-top:#80D4DF;--c-bl:#075866;--c-br:#3A4F75"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">青色</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="rose" aria-label="玫瑰">
+                <span class="tri-wheel" style="--c-top:#F7B1C8;--c-bl:#832948;--c-br:#6B4A32"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">玫瑰</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="orange" aria-label="橙色">
+                <span class="tri-wheel" style="--c-top:#F7B286;--c-bl:#813A0F;--c-br:#57521B"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">橙色</span>
+              </button>
+              <button class="tri-swatch" data-set-accent="slate" aria-label="灰蓝">
+                <span class="tri-wheel" style="--c-top:#B7CAE0;--c-bl:#374E6B;--c-br:#544766"><span class="tri-chk"><span class="ms">check</span></span></span>
+                <span class="tri-lbl">灰蓝</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-label">显示与布局</div>
+        <div class="group-card">
+          <div class="g-row ripple" data-sheet="lang">
+            <div class="g-icon"><span class="ms">translate</span></div>
+            <div class="g-text"><div class="g-title">界面语言</div><div class="g-sub" id="langSub">跟随系统</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-sheet="cols">
+            <div class="g-icon"><span class="ms">grid_view</span></div>
+            <div class="g-text"><div class="g-title">每行卡片数</div><div class="g-sub" id="colsSub">自动</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-dialog="dlgRadio">
+            <div class="g-icon"><span class="ms">apps</span></div>
+            <div class="g-text"><div class="g-title">桌面图标样式</div><div class="g-sub" id="iconPrefSub">浅色背景（自适应）</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-icon"><span class="ms">bookmark</span></div>
+            <div class="g-text"><div class="g-title">显示已收藏标记</div><div class="g-sub">在发现页与列表中展示收藏角标</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+        </div>
+
+        <div class="sec-label">关于</div>
+        <div class="group-card">
+          <div class="g-row ripple" data-toast="当前已是最新版本 v2.1">
+            <div class="g-icon"><span class="ms">update</span></div>
+            <div class="g-text"><div class="g-title">版本</div><div class="g-sub">2.1 · 检查更新</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-page="about">
+            <div class="g-icon"><span class="ms">info</span></div>
+            <div class="g-text"><div class="g-title">更多关于与许可</div><div class="g-sub">更新偏好、诊断日志与用户协议</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 常规设置子页 (整合原设置页全部对话框样例) -->
+    <section class="page" id="page-settings" data-title="常规与底栏设置">
+      <div class="wrap">
+        <div class="sec-label">窗口与列表</div>
+        <div class="group-card">
+          <div class="g-row ripple" data-dialog="dlgRadio">
+            <div class="g-text"><div class="g-title">桌面图标</div><div class="g-sub" id="iconPrefSub2">浅色背景（自适应）</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">文件列表不显示权限</div><div class="g-sub">非存储目录下的文件显示「权限 + 大小」</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple" data-dialog="dlgSlider">
+            <div class="g-text"><div class="g-title">底部导航栏下边距大小</div><div class="g-sub" id="marginSub">0 dp</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+
+        <div class="sec-label">缩略图与传输</div>
+        <div class="group-card">
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">加载媒体缩略图</div><div class="g-sub">显示图片、视频与文档的预览缩略图</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple" data-dialog="dlgInput">
+            <div class="g-text"><div class="g-title">图片大小限制</div><div class="g-sub" id="sizeSub">超过 1080 MB 的图片文件不加载缩略图</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">优化外置存储数据传输</div><div class="g-sub">提升在外部磁盘复制或移动大文件时的吞吐性能</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AI 服务设置子页 (参考 135606：轮廓切口输入框表单) -->
+    <section class="page" id="page-service" data-title="AI 服务设置">
+      <div class="wrap">
+        <p style="font-size:13.5px;color:var(--md-on-surface-variant);margin:4px 4px 18px;line-height:1.6">
+          需要自行配置兼容 OpenAI 规范的接口服务；请求内容将直接发送至所选端点。
+        </p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="outlined-field"><input id="aiUrl" type="url" value=""><label for="aiUrl">接口地址</label></div>
+          <div class="outlined-field"><input id="aiModel" type="text" value=""><label for="aiModel">模型名称</label></div>
+          <div><button class="btn-text muted ripple" id="btnFetchModel">获取模型</button></div>
+
+          <div>
+            <div class="outlined-field"><input id="aiKey" type="password" value=""><label for="aiKey">API Key</label></div>
+            <div class="field-help">留空保留已保存的密钥；更换服务地址时需重新填写。</div>
+          </div>
+
+          <div class="outlined-field area"><textarea id="aiPrompt"></textarea><label for="aiPrompt">系统 Prompt</label></div>
+
+          <div class="form-two-col">
+            <div class="outlined-field has-val"><input id="aiTemp" type="number" step="0.1" value="0.7"><label for="aiTemp">温度</label></div>
+            <div class="outlined-field has-val"><input id="aiMaxTok" type="number" value="4096"><label for="aiMaxTok">最大输出 Token 数</label></div>
+          </div>
+          <div class="outlined-field has-val"><input id="aiCtx" type="number" value="65536"><label for="aiCtx">上下文 Token 数</label></div>
+
+          <div style="padding-top:6px">
+            <button class="btn-filled ripple" id="btnSaveAi" style="min-width:112px">保存</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 高级搜索子页 (参考 135645 & 135649 复选框弹窗) -->
+    <section class="page" id="page-search" data-title="搜索">
+      <div class="tabs-bar" id="searchTabs">
+        <button class="tab-btn active" data-stab="items">搜索内容</button>
+        <button class="tab-btn" data-stab="meta">资料索引</button>
+      </div>
+      <div class="wrap wide">
+        <div class="search-bar" style="margin-top:12px">
+          <input id="globalSearchInput" type="text" placeholder="输入关键词搜索项目、组件或文档...">
+          <button class="icon-btn ripple" id="btnPasteSearch" title="粘贴"><span class="ms">content_paste</span></button>
+          <button class="icon-btn ripple" data-toast="已切换自动翻译检索"><span class="ms">translate</span></button>
+          <button class="icon-btn accent ripple" id="btnDoSearch" title="搜索"><span class="ms">search</span></button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="dd-wrap">
+            <button class="dd-trigger ripple" data-dd="ddScope"><span id="lblScope">内容范围</span><span class="ms">arrow_drop_down</span></button>
+            <div class="dd-menu" id="ddScope">
+              <button class="dd-option selected" data-val="全部范围">全部范围</button>
+              <button class="dd-option" data-val="仅标题">仅标题</button>
+              <button class="dd-option" data-val="标题与标签">标题与标签</button>
+            </div>
+          </div>
+          <div class="dd-wrap">
+            <button class="dd-trigger ripple" data-dd="ddType"><span id="lblType">媒体类型</span><span class="ms">arrow_drop_down</span></button>
+            <div class="dd-menu" id="ddType">
+              <button class="dd-option selected" data-val="全部类型">全部类型</button>
+              <button class="dd-option" data-val="设计文档">设计文档</button>
+              <button class="dd-option" data-val="交互组件">交互组件</button>
+              <button class="dd-option" data-val="扩展插件">扩展插件</button>
+            </div>
+          </div>
+          <button class="chip pill selected ripple" id="chipOnline"><span>在线资源</span><span class="ms chk">check</span></button>
+          <div class="dd-wrap">
+            <button class="dd-trigger ripple" data-dd="ddFilter"><span>内容过滤</span><span class="ms">arrow_drop_down</span></button>
+            <div class="dd-menu right" id="ddFilter">
+              <button class="dd-option" data-toast="已切换：显示被过滤内容">显示被过滤内容</button>
+              <button class="dd-option" data-toast="已切换：隐藏预览内容">隐藏预览内容</button>
+            </div>
+          </div>
+          <button class="strip-btn ripple" data-dialog="dlgSources" style="margin-left:auto">
+            <span class="ms">tune</span>参与来源 (<span id="srcCount">2</span>)
+          </button>
+        </div>
+
+        <div id="searchResults" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- 9. 图片反搜 / 文件识别子页 (参考 135737) -->
+    <section class="page" id="page-upload" data-title="图片反搜">
+      <div class="wrap">
+        <h2 style="font-size:21px;font-weight:600;margin-top:4px">寻找图片出处</h2>
+        <p style="font-size:13.5px;color:var(--md-on-surface-variant);margin-top:4px">从截图、设计稿或插画查找来源，再用关键词进一步检索资源</p>
+
+        <input type="file" id="filePicker" accept="image/*" hidden>
+        <div class="dropzone" id="dropzone">
+          <span class="ms">image_search</span>
+          <b id="dropTitle">选择图片</b>
+          <small id="dropHint">点击或拖拽上传 · 支持截图、插画和照片</small>
+        </div>
+
+        <div class="action-strip" style="padding:10px 0 2px">
+          <button class="strip-btn ripple" id="btnMockUpload"><span class="ms">content_paste</span>粘贴示例图片</button>
+          <button class="strip-btn ripple" data-toast="暂无反搜历史记录"><span class="ms">history</span>反搜历史</button>
+        </div>
+
+        <div class="engine-head">
+          <span>选择服务（可多选）</span>
+          <button class="btn-text ripple" id="btnAllEngines">全选</button>
+        </div>
+
+        <div class="engine-head" style="margin-top:8px"><span style="color:var(--md-on-surface-variant);font-size:13px">通用检索</span><button class="btn-text ripple" data-sel-grp="gen">全选</button></div>
+        <div class="chip-row" data-eng-grp="gen">
+          <button class="chip tonal ripple"><span class="ms chk">check</span>智能镜头</button>
+          <button class="chip tonal ripple"><span class="ms chk">check</span>Yandex 识图</button>
+          <button class="chip tonal selected ripple"><span class="ms chk">check</span>通用图像索引</button>
+        </div>
+
+        <div class="engine-head"><span style="color:var(--md-on-surface-variant);font-size:13px">设计素材</span><button class="btn-text ripple" data-sel-grp="design">全选</button></div>
+        <div class="chip-row" data-eng-grp="design">
+          <button class="chip tonal ripple"><span class="ms chk">check</span>Dribbble 相似</button>
+          <button class="chip tonal ripple"><span class="ms chk">check</span>开源图标库</button>
+        </div>
+
+        <div class="engine-head"><span style="color:var(--md-on-surface-variant);font-size:13px">影视与动画</span><button class="btn-text ripple" data-sel-grp="video">全选</button></div>
+        <div class="chip-row" data-eng-grp="video">
+          <button class="chip tonal ripple"><span class="ms chk">check</span>画面帧匹配</button>
+          <button class="chip tonal ripple"><span class="ms chk">check</span>场景索引</button>
+        </div>
+
+        <p style="font-size:12px;color:var(--md-on-surface-variant);margin:20px 2px 10px">点击检索后，图片会上传至所选服务；请勿上传私人或敏感文件。</p>
+        <button class="btn-filled ripple" id="btnStartReverse" style="width:100%;height:46px" disabled>开始反搜</button>
+      </div>
+    </section>
+
+    <!-- 10. 订阅管理子页 (参考 135707 & 135715) -->
+    <section class="page" id="page-subscriptions" data-title="订阅">
+      <div class="wrap">
+        <div class="action-strip" style="padding:4px 0 10px;border-bottom:1px solid var(--md-divider)">
+          <button class="strip-btn ripple" data-toast="正在检查全部订阅更新..."><span class="ms">notifications</span>订阅更新</button>
+          <button class="strip-btn ripple" data-sheet="interval"><span class="ms">tune</span>订阅设置</button>
+        </div>
+        <div class="group-card" style="margin-top:14px">
+          <div class="g-row ripple" data-sheet="interval">
+            <div class="g-text"><div class="g-title">自动检查订阅</div></div>
+            <span class="g-trail-act" id="subIntervalLbl">每 6 小时</span>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">订阅系统通知</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--md-on-surface-variant);margin:0 6px 12px">无需登录即可保存订阅；源站访问权限取决于所选服务配置。</p>
+
+        <div id="subListWrap"></div>
+      </div>
+    </section>
+
+    <!-- 11. 下载管理子页 (参考 135852 空状态与交互列表) -->
+    <section class="page" id="page-downloads" data-title="下载">
+      <div class="wrap wide">
+        <div class="search-bar" style="margin-top:6px">
+          <span class="ms">search</span>
+          <input id="dlSearch" type="text" placeholder="搜索已下载的资源或归档...">
+        </div>
+        <div class="filter-bar">
+          <div class="dd-wrap">
+            <button class="dd-trigger ripple" data-dd="ddDlDom"><span>全部域</span><span class="ms">arrow_drop_down</span></button>
+            <div class="dd-menu" id="ddDlDom"><button class="dd-option selected">全部域</button><button class="dd-option">文档归档</button><button class="dd-option">媒体资源</button></div>
+          </div>
+          <div class="dd-wrap">
+            <button class="dd-trigger ripple" data-dd="ddDlSrc"><span>全部来源</span><span class="ms">arrow_drop_down</span></button>
+            <div class="dd-menu" id="ddDlSrc"><button class="dd-option selected">全部来源</button><button class="dd-option">本地导入</button><button class="dd-option">云端同步</button></div>
+          </div>
+          <div class="dd-wrap">
+            <button class="dd-trigger ripple" data-dd="ddDlCat"><span>全部分类</span><span class="ms">arrow_drop_down</span></button>
+            <div class="dd-menu" id="ddDlCat"><button class="dd-option selected">全部分类</button><button class="dd-option">ZIP 归档</button><button class="dd-option">PDF 手册</button></div>
+          </div>
+        </div>
+        <div id="dlBody"></div>
+      </div>
+    </section>
+
+    <!-- 12. 存储空间子页 (参考 135433) -->
+    <section class="page" id="page-storage" data-title="存储空间">
+      <div class="wrap">
+        <div class="group-card">
+          <div class="g-row static">
+            <div class="g-text"><div class="g-title">主页数据缓存</div><div class="g-sub" id="cacheHome">53 kB</div></div>
+            <button class="g-trail-act ripple" id="clrHome">清除</button>
+          </div>
+          <div class="g-row static">
+            <div class="g-text"><div class="g-title">媒体预览缓存</div><div class="g-sub" id="cacheMedia">157 kB</div></div>
+            <button class="g-trail-act ripple" id="clrMedia">清除</button>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="g-row static"><div class="g-text"><div class="g-title">本地索引数据库</div></div><span class="g-trail-val">180 kB</span></div>
+          <div class="g-row static"><div class="g-text"><div class="g-title">备份文件</div></div><span class="g-trail-val">1.6 kB</span></div>
+          <div class="g-row static"><div class="g-text"><div class="g-title">全部下载</div></div><span class="g-trail-val" id="dlTotalSize">0 B</span></div>
+        </div>
+        <div class="group-card">
+          <div class="g-row static">
+            <div class="g-text">
+              <div class="g-title">下载位置</div>
+              <div class="g-sub" id="dlPathTxt">/workspace/md3-studio/files/downloads</div>
+            </div>
+            <button class="g-trail-act ripple" id="btnCopyPath">复制</button>
+          </div>
+          <div class="g-row ripple" data-toast="已清理已完成项的临时缓存">
+            <div class="g-text"><div class="g-title">清理已完成任务的临时包</div><div class="g-sub">只删除已归档的临时缓存，本地导入不受影响</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-toast="已打开站点 Cookie 清理选项">
+            <div class="g-text"><div class="g-title">清除指定来源的 Cookie</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. 隐私与安全子页 (参考 135526) -->
+    <section class="page" id="page-privacy" data-title="隐私与安全">
+      <div class="wrap">
+        <div class="group-card">
+          <div class="g-row ripple">
+            <div class="g-icon"><span class="ms">visibility_off</span></div>
+            <div class="g-text"><div class="g-title">无痕模式</div><div class="g-sub">暂停记录浏览历史、阅读进度与已读状态</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">在线搜索联想</div><div class="g-sub">开启后，输入中的关键词可能发送给多个索引源；无痕模式下自动暂停</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">模糊预览封面</div><div class="g-sub">在公共环境下于列表与预览中自动模糊缩略图</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">应用访问锁</div><div class="g-sub">打开工作区时要求口令或生物认证验证</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">防截屏与多任务隐私保护</div><div class="g-sub">在系统多任务切换界面隐藏窗口内容</div></div>
+            <label class="md-switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. 特别鸣谢子页 -->
+    <section class="page" id="page-thanks" data-title="特别鸣谢">
+      <div class="wrap wide">
+        <div class="thanks-grid" id="thanksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 15. 关于子页 (参考 135437) -->
+    <section class="page" id="page-about" data-title="关于">
+      <div class="wrap">
+        <div class="group-card padded">
+          <div style="font-family:Georgia,serif;font-size:24px;font-weight:700;letter-spacing:-0.01em">MD3 Studio</div>
+          <p style="font-size:13.5px;color:var(--md-on-surface-variant);margin-top:8px;line-height:1.7">
+            基于 Material Design 3 规范打造的通用网页模板，集成了动态主题强调色、双窗格文件管理、模块拖拽排序、轮廓表单、底部表单与多形态弹窗组件。
+          </p>
+        </div>
+
+        <div class="sec-label">更新</div>
+        <div class="group-card">
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">启动时检查软件更新</div><div class="g-sub">每次启动检查新版本，有更新时提示并确认安装</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">启动时检查扩展更新</div><div class="g-sub">自动比对官方组件与插件清单</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple">
+            <div class="g-text"><div class="g-title">不再提示版本降级</div><div class="g-sub">当前版本高于正式版时不再提醒安装较低版本</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row static" style="flex-direction:column;align-items:flex-start;gap:12px">
+            <div style="font-size:14px;font-weight:600">MD3 Studio v2.0.0</div>
+            <button class="btn-tonal ripple" data-toast="当前已是最新版本 v2.0.0">
+              <span class="ms" style="font-size:18px">refresh</span>检查软件更新
+            </button>
+          </div>
+        </div>
+
+        <div class="sec-label">诊断</div>
+        <div class="group-card">
+          <div class="g-row ripple" data-toast="暂无异常崩溃日志">
+            <div class="g-text"><div class="g-title">运行日志</div><div class="g-sub">查看应用错误、堆栈信息与状态记录</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+          <div class="g-row ripple" data-dialog="dlgAgreement">
+            <div class="g-text"><div class="g-title">用户协议与开源许可</div><div class="g-sub">MIT / AGPL-3.0 协议摘要</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 常驻底部媒体播放栏 (左侧媒体信息，右侧全部播放控件，固定在底部导航栏上方) ==================== -->
+  <div class="mini-player" id="miniPlayer" aria-label="正在播放">
+    <div class="mp-progress" id="mpProgress" title="点击跳转进度">
+      <div class="mp-progress-fill" id="mpProgressFill"></div>
+    </div>
+    <div class="mp-inner">
+      <div class="mp-media ripple" id="mpExpandArea" title="点击展开播放器">
+        <div class="mp-thumb" id="mpThumb">
+          <img id="mpThumbImg" alt="" style="display:none">
+          <span class="ms" id="mpThumbIco">music_note</span>
+        </div>
+        <div class="mp-info">
+          <div class="mp-title" id="mpTitle">未在播放</div>
+          <div class="mp-sub" id="mpSub">音频 · 0 B</div>
+        </div>
+      </div>
+      <div class="mp-controls">
+        <span class="mp-time" id="mpTime">00:00 / 00:00</span>
+        <button class="icon-btn ripple" id="mpPrev" title="上一项"><span class="ms">skip_previous</span></button>
+        <button class="icon-btn ripple mp-play-btn" id="mpPlay" title="播放 / 暂停"><span class="ms fill" id="mpPlayIco">play_arrow</span></button>
+        <button class="icon-btn ripple" id="mpNext" title="下一项"><span class="ms">skip_next</span></button>
+        <span class="mp-sep mp-hide-xs"></span>
+        <div class="mp-vol-grp mp-hide-xs">
+          <button class="icon-btn ripple" id="mpMute" title="静音 / 取消静音"><span class="ms" id="mpVolIco">volume_up</span></button>
+          <input type="range" class="md-slider mp-vol" id="mpVol" min="0" max="100" value="85" aria-label="音量">
+        </div>
+        <button class="icon-btn ripple mp-hide-xs" id="mpDownload" title="下载当前媒体"><span class="ms">download</span></button>
+        <button class="icon-btn ripple mp-hide-xs" id="mpLoop" title="播放顺序"><span class="ms" id="mpLoopIco">repeat</span></button>
+        <button class="icon-btn ripple" id="mpExpand" title="展开播放器"><span class="ms">keyboard_arrow_up</span></button>
+        <button class="icon-btn ripple" id="mpClose" title="停止并关闭播放栏"><span class="ms">close</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 底部导航栏 ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <button class="nav-item active" data-page="discover">
+        <span class="nav-pill ripple"><span class="ms">explore</span></span>
+        <span class="nav-label">发现</span>
+      </button>
+      <button class="nav-item" data-page="files">
+        <span class="nav-pill ripple"><span class="ms">folder</span></span>
+        <span class="nav-label">文件</span>
+      </button>
+      <button class="nav-item" data-page="modules">
+        <span class="nav-pill ripple"><span class="ms">extension</span></span>
+        <span class="nav-label">模块</span>
+      </button>
+      <button class="nav-item" data-page="profile">
+        <span class="nav-pill ripple"><span class="ms">person</span></span>
+        <span class="nav-label">我的</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 侧边滑出抽屉 (图三 Gmail 风格：胶囊项、彩色角标、折叠分组 + 底部随滚项) ==================== -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-brand"><b>MD3 Studio</b></div>
+    </div>
+    <div class="drawer-body">
+      <!-- 顶层主要导航（Gmail 胶囊选中 + 彩色徽标） -->
+      <div class="drawer-item ripple active" data-page="discover">
+        <span class="ms">inbox</span><span class="drawer-item-title">主要概览</span><span class="drawer-count">12</span>
+      </div>
+      <div class="drawer-item ripple" data-page="files">
+        <span class="ms">folder</span><span class="drawer-item-title">文件管理</span><span class="drawer-pill-badge green">分类浏览</span>
+      </div>
+      <div class="drawer-item ripple" data-page="modules">
+        <span class="ms">extension</span><span class="drawer-item-title">模块与排序</span><span class="drawer-pill-badge blue">5 项更新</span>
+      </div>
+      <div class="drawer-item ripple" data-page="subscriptions">
+        <span class="ms">notifications</span><span class="drawer-item-title">订阅动态</span><span class="drawer-pill-badge orange">实时</span>
+      </div>
+
+      <div class="drawer-sec" data-collapse="grpLocal">本地存储 <span class="ms">expand_less</span></div>
+      <div class="drawer-grp" id="grpLocal">
+        <div class="storage-item ripple" data-page="files">
+          <div class="storage-ico"><span class="ms">smartphone</span></div>
+          <div class="storage-meta">
+            <div class="storage-top"><span>根目录</span><span>100%</span></div>
+            <div class="storage-bar"><i style="width:100%"></i></div>
+            <div class="storage-sub">8.22G 已用，0B 可用</div>
+          </div>
+        </div>
+        <div class="storage-item ripple" data-page="files">
+          <div class="storage-ico"><span class="ms">sd_storage</span></div>
+          <div class="storage-meta">
+            <div class="storage-top"><span>内部存储</span><span>93%</span></div>
+            <div class="storage-bar"><i style="width:93%"></i></div>
+            <div class="storage-sub">429.83G 已用，30.00G 可用</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-sec" data-collapse="grpFavs">收藏夹 <span class="ms">expand_less</span></div>
+      <div class="drawer-grp" id="grpFavs"></div>
+
+      <div class="drawer-sec" data-collapse="grpNav">所有功能 <span class="ms">expand_less</span></div>
+      <div class="drawer-grp" id="grpNav">
+        <div class="drawer-item ripple" data-page="search"><span class="ms">search</span><span class="drawer-item-title">高级搜索与筛选</span></div>
+        <div class="drawer-item ripple" data-page="upload"><span class="ms">image_search</span><span class="drawer-item-title">图片反搜与上传</span></div>
+        <div class="drawer-item ripple" data-page="service"><span class="ms">smart_toy</span><span class="drawer-item-title">AI 服务配置表单</span></div>
+        <div class="drawer-item ripple" data-page="downloads"><span class="ms">download</span><span class="drawer-item-title">下载与空状态</span></div>
+      </div>
+
+      <div class="drawer-sec" data-collapse="grpSys">系统偏好 <span class="ms">expand_less</span></div>
+      <div class="drawer-grp" id="grpSys">
+        <div class="drawer-item ripple" data-page="appearance"><span class="ms">palette</span><span class="drawer-item-title">外观与 9 色主题</span></div>
+        <div class="drawer-item ripple" data-page="storage"><span class="ms">hard_drive</span><span class="drawer-item-title">存储空间</span></div>
+        <div class="drawer-item ripple" data-page="privacy"><span class="ms">verified_user</span><span class="drawer-item-title">隐私与安全</span></div>
+      </div>
+
+      <!-- 底部独立区：随页面滑动、不归属上方任何折叠分类（参考图三 Gmail 底部） -->
+      <div class="drawer-div"></div>
+      <div class="drawer-item ripple" data-page="settings"><span class="ms">settings</span><span class="drawer-item-title">设置</span></div>
+      <div class="drawer-item ripple" data-page="thanks"><span class="ms">group</span><span class="drawer-item-title">特别鸣谢</span></div>
+      <div class="drawer-item ripple" data-page="about"><span class="ms">help</span><span class="drawer-item-title">帮助与反馈</span></div>
+    </div>
+  </aside>
+
+  <!-- ==================== 右上角极简 MD3 更多菜单 (参考图二右上角) ==================== -->
+  <div class="menu-cover" id="menuCover"></div>
+  <div class="overflow-menu" id="overflowMenu">
+    <button class="om-item ripple" id="btnToggleUiMenu">切换旧版主题</button>
+    <button class="om-item ripple" data-page="search">筛选与搜索</button>
+    <button class="om-item ripple" data-page="modules">全部模块</button>
+    <button class="om-item ripple" data-toast="已刷新当前视图">浏览历史</button>
+    <button class="om-item ripple" data-page="appearance">外观与主题</button>
+    <button class="om-item ripple" data-page="settings">设置</button>
+    <button class="om-item ripple" data-dialog="dlgInput">图片大小限制</button>
+    <button class="om-item ripple" data-dialog="dlgAgreement">用户协议</button>
+  </div>
+
+  <!-- ==================== MD3 Bottom Sheet (移动端上拉 / 网页端居中弹窗) ==================== -->
+  <div class="sheet-wrap" id="sheetWrap">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title" id="sheetTitle">选择项</div>
+        <button class="icon-btn ripple sheet-close" data-close aria-label="关闭"><span class="ms">close</span></button>
+      </div>
+      <div class="sheet-opts" id="sheetOptions"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6 个 MD3 圆角对话框 ==================== -->
+  <!-- 1. 复选框弹窗 (参考 135649) -->
+  <div class="dialog-wrap" id="dlgSources">
+    <div class="dialog">
+      <div class="dialog-title">参与搜索的来源</div>
+      <div class="dialog-body">
+        <label class="md-check"><input type="checkbox" class="src-chk" value="官方文档库" checked><span class="box"><span class="ms">check</span></span>官方文档库</label>
+        <label class="md-check"><input type="checkbox" class="src-chk" value="开源组件中心" checked><span class="box"><span class="ms">check</span></span>开源组件中心</label>
+        <label class="md-check"><input type="checkbox" class="src-chk" value="本地工作区"><span class="box"><span class="ms">check</span></span>本地工作区</label>
+        <label class="md-check"><input type="checkbox" class="src-chk" value="云端归档库"><span class="box"><span class="ms">check</span></span>云端归档库</label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="btnSourcesOk">应用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 添加订阅弹窗 (参考 135715：带不裁切的内部下拉菜单 + 轮廓输入框) -->
+  <div class="dialog-wrap" id="dlgAddSub">
+    <div class="dialog">
+      <div class="dialog-title">添加订阅</div>
+      <div class="dialog-body visible">
+        <div class="dlg-select-lbl">订阅来源</div>
+        <div class="dd-wrap">
+          <button class="dlg-select-btn ripple" data-dd="ddSubSite"><span id="subSiteVal">DesignHub</span><span class="ms" style="font-size:18px">arrow_drop_down</span></button>
+          <div class="dd-menu" id="ddSubSite">
+            <button class="dd-option selected" data-val="DesignHub">DesignHub</button>
+            <button class="dd-option" data-val="ComponentRegistry">ComponentRegistry</button>
+            <button class="dd-option" data-val="ReleaseFeed">ReleaseFeed</button>
+          </div>
+        </div>
+
+        <div class="dlg-select-lbl">订阅维度</div>
+        <div class="dd-wrap">
+          <button class="dlg-select-btn ripple" data-dd="ddSubDim"><span id="subDimVal">搜索关键词</span><span class="ms" style="font-size:18px">arrow_drop_down</span></button>
+          <div class="dd-menu" id="ddSubDim">
+            <button class="dd-option selected" data-val="搜索关键词">搜索关键词</button>
+            <button class="dd-option" data-val="标签或作者筛选">标签或作者筛选</button>
+          </div>
+        </div>
+
+        <div class="outlined-field" style="margin-top:12px"><input id="subKeyword" type="text"><label for="subKeyword">关键词或标签</label></div>
+        <div class="outlined-field" style="margin-top:14px"><input id="subRemark" type="text"><label for="subRemark">备注名称（可选）</label></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="btnSaveSub">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 单选弹窗 (桌面图标) -->
+  <div class="dialog-wrap" id="dlgRadio">
+    <div class="dialog">
+      <div class="dialog-title">桌面图标</div>
+      <div class="dialog-body">
+        <label class="md-radio"><input type="radio" name="icon" value="浅色背景（自适应）" checked><span class="ring"></span>浅色背景（自适应）</label>
+        <label class="md-radio"><input type="radio" name="icon" value="深色背景（自适应）"><span class="ring"></span>深色背景（自适应）</label>
+        <label class="md-radio"><input type="radio" name="icon" value="无背景（受系统影响）"><span class="ring"></span>无背景（受系统影响）</label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="radioOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 滑块弹窗 (下边距) -->
+  <div class="dialog-wrap" id="dlgSlider">
+    <div class="dialog">
+      <div class="dialog-title">下边距大小 (<span id="sliderVal">0</span> dp)</div>
+      <div class="dialog-body">
+        <input type="range" class="md-slider" id="slider" min="0" max="32" value="0">
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" id="btnPreviewDownload">下载</button>
+        <span class="spacer"></span>
+        <button class="btn-text ripple" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 输入框 + 单位下拉弹窗 (永不裁切，MD3 轮廓对齐) -->
+  <div class="dialog-wrap" id="dlgInput">
+    <div class="dialog">
+      <div class="dialog-title">图片大小限制</div>
+      <div class="dialog-body visible">
+        <div class="limit-row">
+          <div class="outlined-field has-val">
+            <input id="sizeInput" type="number" value="1080">
+            <label for="sizeInput">大小</label>
+          </div>
+          <div class="dd-wrap">
+            <button class="unit-select-box ripple" data-dd="ddUnit">
+              <span id="unitVal">MB</span><span class="ms">arrow_drop_down</span>
+            </button>
+            <div class="dd-menu right" id="ddUnit" style="min-width:116px">
+              <button class="dd-option selected" data-val="MB">MB</button>
+              <button class="dd-option" data-val="KB">KB</button>
+              <button class="dd-option" data-val="GB">GB</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="sizeOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 新建文件夹/文件弹窗 -->
+  <div class="dialog-wrap" id="dlgNewItem">
+    <div class="dialog">
+      <div class="dialog-title">新建文件夹</div>
+      <div class="dialog-body">
+        <div class="outlined-field" style="margin-top:8px"><input id="newFolderName" type="text"><label for="newFolderName">文件夹名称</label></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="btnCreateFolder">创建</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 重命名弹窗 -->
+  <div class="dialog-wrap" id="dlgRename">
+    <div class="dialog">
+      <div class="dialog-title">重命名</div>
+      <div class="dialog-body">
+        <div class="outlined-field has-val" style="margin-top:8px"><input id="renameInput" type="text"><label for="renameInput">新名称</label></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="btnRenameOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 文件/文件夹属性弹窗 -->
+  <div class="dialog-wrap" id="dlgProps">
+    <div class="dialog">
+      <div class="dialog-title">属性</div>
+      <div class="dialog-body" id="propsBody"></div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" id="btnPreviewDownload">下载</button>
+        <span class="spacer"></span>
+        <button class="btn-text ripple" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. 删除确认弹窗 -->
+  <div class="dialog-wrap" id="dlgDelete">
+    <div class="dialog">
+      <div class="dialog-title">确认删除</div>
+      <div class="dialog-body">
+        <p id="delDesc" style="font-size:14.5px;line-height:1.7;color:var(--md-on-surface-variant)"></p>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text btn-danger-txt ripple" id="btnDeleteOk">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. 文件内容预览弹窗 -->
+  <div class="dialog-wrap" id="dlgFilePreview">
+    <div class="dialog wide">
+      <div class="dialog-title" id="previewTitle">文件预览</div>
+      <div class="dialog-body">
+        <div id="previewMeta" style="font-size:12.5px;color:var(--md-on-surface-variant)"></div>
+        <div class="file-preview-box" id="previewContent"></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" id="btnPreviewDownload">下载</button>
+        <span class="spacer"></span>
+        <button class="btn-text ripple" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. MD3 音频播放器弹窗 -->
+  <div class="dialog-wrap" id="dlgAudioPlayer">
+    <div class="dialog media-audio">
+      <div class="media-head">
+        <div class="media-head-titles">
+          <div class="media-head-title">音频播放器</div>
+          <div class="media-head-sub" id="apCounter">1 / 1</div>
+        </div>
+        <button class="icon-btn ripple" id="apDownload" title="下载当前音频" aria-label="下载"><span class="ms">download</span></button>
+        <button class="icon-btn ripple" id="apMinimize" title="收起到底部播放栏" aria-label="收起"><span class="ms">keyboard_arrow_down</span></button>
+        <button class="icon-btn ripple" id="apStopClose" title="停止并关闭" aria-label="关闭"><span class="ms">close</span></button>
+      </div>
+      <div class="ap-body">
+        <div class="ap-cover" id="apCover">
+          <img id="apCoverImg" alt="" style="display:none">
+          <span class="ms ap-fallback" id="apFallbackIco">music_note</span>
+          <span class="ap-eq"><i></i><i></i><i></i></span>
+        </div>
+        <div class="ap-track-title" id="apTitle">未选择音频</div>
+        <div class="ap-track-meta" id="apMeta">MP3 · 0 B</div>
+        <div class="ap-progress">
+          <input type="range" class="md-slider" id="apSeek" min="0" max="1000" value="0">
+          <div class="ap-times"><span id="apCur">00:00</span><span id="apDur">00:00</span></div>
+        </div>
+        <div class="ap-controls">
+          <button class="icon-btn ripple" id="apLoop" title="列表循环"><span class="ms" id="apLoopIco">repeat</span></button>
+          <button class="icon-btn ripple" id="apPrev" title="上一首"><span class="ms">skip_previous</span></button>
+          <button class="ap-play-fab ripple" id="apPlay" title="播放 / 暂停"><span class="ms fill" id="apPlayIco">play_arrow</span></button>
+          <button class="icon-btn ripple" id="apNext" title="下一首"><span class="ms">skip_next</span></button>
+          <div class="speed-picker" id="apSpeedPicker">
+            <button class="speed-trigger ripple" id="apSpeedBtn" type="button" title="播放速度">
+              <span id="apSpeedVal">×1.0</span><span class="ms speed-caret">arrow_drop_up</span>
+            </button>
+            <div class="speed-menu" id="apSpeedMenu" role="menu">
+              <div class="ap-menu-title">播放速度</div>
+              <button class="speed-opt ripple" type="button" data-speed="0.5"><span>×0.5</span></button>
+              <button class="speed-opt ripple" type="button" data-speed="0.75"><span>×0.75</span></button>
+              <button class="speed-opt ripple active" type="button" data-speed="1"><span>×1.0</span></button>
+              <button class="speed-opt ripple" type="button" data-speed="1.25"><span>×1.25</span></button>
+              <button class="speed-opt ripple" type="button" data-speed="1.5"><span>×1.5</span></button>
+              <button class="speed-opt ripple" type="button" data-speed="2"><span>×2.0</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="ap-vol-row">
+          <button class="icon-btn ripple" id="apMute" style="width:36px;height:36px" title="静音"><span class="ms" id="apVolIco">volume_up</span></button>
+          <input type="range" class="md-slider" id="apVol" min="0" max="100" value="85">
+        </div>
+        <div class="ap-tools">
+          <div class="speed-picker ap-timer-picker" id="apTimerPicker">
+            <button class="ap-tool-chip ripple" id="apTimerBtn" type="button" title="定时关闭">
+              <span class="ms">schedule</span>
+              <span id="apTimerLbl">定时关闭</span>
+            </button>
+            <div class="speed-menu ap-timer-menu" id="apTimerMenu" role="menu">
+              <div class="ap-menu-title">定时关闭</div>
+              <button class="speed-opt ripple active" type="button" data-sleep="0"><span>关闭</span></button>
+              <button class="speed-opt ripple" type="button" data-sleep="15"><span>15 分钟</span></button>
+              <button class="speed-opt ripple" type="button" data-sleep="30"><span>30 分钟</span></button>
+              <button class="speed-opt ripple" type="button" data-sleep="45"><span>45 分钟</span></button>
+              <button class="speed-opt ripple" type="button" data-sleep="60"><span>60 分钟</span></button>
+              <button class="speed-opt ripple" type="button" data-sleep="90"><span>90 分钟</span></button>
+              <button class="speed-opt ripple" type="button" data-sleep="custom"><span>自定义...</span></button>
+            </div>
+          </div>
+          <button class="ap-tool-chip ripple" id="apLocate" type="button" title="定位到当前播放曲目">
+            <span class="ms">my_location</span>
+            <span>定位当前</span>
+          </button>
+        </div>
+        <div class="ap-pl-head">
+          <span id="apPlHeadLbl">播放列表</span>
+          <div class="ap-pl-actions">
+            <button class="ap-pl-act ripple" id="apPlSelectAll" type="button">全选</button>
+            <button class="ap-pl-act danger ripple" id="apPlDeleteSel" type="button" disabled>
+              <span class="ms">delete</span><span id="apPlDelLbl">删除</span>
+            </button>
+          </div>
+        </div>
+        <div class="ap-playlist" id="apPlaylist"></div>
+        <audio id="audioEl" preload="metadata"></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.5 自定义定时关闭输入弹窗 -->
+  <div class="dialog-wrap" id="dlgSleepTimer">
+    <div class="dialog" style="width:min(360px, 100%)">
+      <div class="dialog-title">输入分钟数</div>
+      <div class="dialog-body">
+        <div class="outlined-field" style="margin-top:8px">
+          <input id="sleepCustomInput" type="number" min="1" max="999" inputmode="numeric">
+          <label for="sleepCustomInput">请输入 1-999 分钟</label>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" id="btnSleepCancel" type="button">取消</button>
+        <button class="btn-text ripple" id="btnSleepOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. MD3 视频播放器弹窗 -->
+  <div class="dialog-wrap" id="dlgVideoPlayer">
+    <div class="dialog media-lg">
+      <div class="media-head">
+        <div class="media-head-titles">
+          <div class="media-head-title" id="vpTitle">视频播放器</div>
+          <div class="media-head-sub" id="vpMeta">WEBM</div>
+        </div>
+        <button class="icon-btn ripple" id="vpDownload" title="下载当前视频" aria-label="下载"><span class="ms">download</span></button>
+        <button class="icon-btn ripple" id="vpMinimize" title="收起到底部播放栏" aria-label="收起"><span class="ms">keyboard_arrow_down</span></button>
+        <button class="icon-btn ripple" id="vpStopClose" title="停止并关闭" aria-label="关闭"><span class="ms">close</span></button>
+      </div>
+      <div class="vp-body">
+        <div class="vp-player" id="vpPlayer">
+          <div class="vp-fs-head">
+            <div class="vp-fs-title" id="vpFsTitle">视频播放器</div>
+            <div style="display:flex;align-items:center;gap:4px">
+              <button class="icon-btn ripple" id="vpFsDownload" title="下载当前视频"><span class="ms">download</span></button>
+              <button class="icon-btn ripple vp-fs-exit" id="vpFsExit" title="退出全屏"><span class="ms">fullscreen_exit</span></button>
+            </div>
+          </div>
+          <div class="vp-stage paused" id="vpStage">
+            <video id="videoEl" playsinline preload="metadata"></video>
+            <div class="vp-center-play"><span class="ms fill">play_arrow</span></div>
+          </div>
+          <div class="vp-dock" id="vpDock">
+            <input type="range" class="md-slider" id="vpSeek" min="0" max="1000" value="0">
+            <div class="vp-bar">
+              <div class="vp-grp">
+                <button class="icon-btn ripple" id="vpPlay" style="width:38px;height:38px" title="播放 / 暂停"><span class="ms fill" id="vpPlayIco">play_arrow</span></button>
+                <button class="icon-btn ripple" id="vpBack10" style="width:36px;height:36px" title="快退 10 秒"><span class="ms">replay_10</span></button>
+                <button class="icon-btn ripple" id="vpFwd10" style="width:36px;height:36px" title="快进 10 秒"><span class="ms">forward_10</span></button>
+                <button class="icon-btn ripple" id="vpPrev" style="width:36px;height:36px" title="上一个视频"><span class="ms">skip_previous</span></button>
+                <button class="icon-btn ripple" id="vpNext" style="width:36px;height:36px" title="下一个视频"><span class="ms">skip_next</span></button>
+                <span class="vp-time"><span id="vpCur">00:00</span> / <span id="vpDur">00:00</span></span>
+              </div>
+              <div class="vp-grp">
+                <button class="icon-btn ripple" id="vpMute" style="width:36px;height:36px" title="静音"><span class="ms" id="vpVolIco">volume_up</span></button>
+                <input type="range" class="md-slider vp-vol" id="vpVol" min="0" max="100" value="85">
+                <div class="speed-picker" id="vpSpeedPicker">
+                  <button class="speed-trigger ripple" id="vpSpeedBtn" type="button" title="播放速度">
+                    <span id="vpSpeedVal">×1.0</span><span class="ms speed-caret">arrow_drop_up</span>
+                  </button>
+                  <div class="speed-menu" id="vpSpeedMenu" role="menu">
+                    <div class="ap-menu-title">播放速度</div>
+                    <button class="speed-opt ripple" type="button" data-speed="0.5"><span>×0.5</span></button>
+                    <button class="speed-opt ripple" type="button" data-speed="0.75"><span>×0.75</span></button>
+                    <button class="speed-opt ripple active" type="button" data-speed="1"><span>×1.0</span></button>
+                    <button class="speed-opt ripple" type="button" data-speed="1.25"><span>×1.25</span></button>
+                    <button class="speed-opt ripple" type="button" data-speed="1.5"><span>×1.5</span></button>
+                    <button class="speed-opt ripple" type="button" data-speed="2"><span>×2.0</span></button>
+                  </div>
+                </div>
+                <button class="icon-btn ripple" id="vpPip" style="width:36px;height:36px" title="画中画"><span class="ms">picture_in_picture_alt</span></button>
+                <button class="icon-btn ripple" id="vpFull" style="width:36px;height:36px" title="全屏"><span class="ms" id="vpFullIco">fullscreen</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. MD3 图片查看器弹窗 -->
+  <div class="dialog-wrap" id="dlgImgViewer">
+    <div class="dialog media-lg">
+      <div class="media-head">
+        <div class="media-head-titles">
+          <div class="media-head-title" id="ivTitle">图片查看器</div>
+          <div class="media-head-sub" id="ivMeta">PNG</div>
+        </div>
+        <button class="icon-btn ripple" data-close aria-label="关闭"><span class="ms">close</span></button>
+      </div>
+      <div class="iv-body">
+        <div class="iv-stage">
+          <div class="iv-zone prev"><button class="iv-nav prev ripple" id="ivPrev" title="上一张"><span class="ms">chevron_left</span></button></div>
+          <img id="ivImg" alt="图片预览">
+          <div class="iv-zone next"><button class="iv-nav next ripple" id="ivNext" title="下一张"><span class="ms">chevron_right</span></button></div>
+        </div>
+        <div class="iv-bar">
+          <button class="icon-btn ripple" id="ivZoomOut" title="缩小"><span class="ms">zoom_out</span></button>
+          <span class="iv-zoom-lbl" id="ivZoomLbl">100%</span>
+          <button class="icon-btn ripple" id="ivZoomIn" title="放大"><span class="ms">zoom_in</span></button>
+          <button class="icon-btn ripple" id="ivRotateLeft" title="向左旋转 90°"><span class="ms">rotate_left</span></button>
+          <button class="icon-btn ripple" id="ivRotate" title="向右旋转 90°"><span class="ms">rotate_right</span></button>
+          <button class="icon-btn ripple" id="ivReset" title="重置视图"><span class="ms">fit_screen</span></button>
+          <button class="icon-btn ripple" id="ivDownload" title="下载当前图片"><span class="ms">download</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文件管理器右键二级菜单 -->
+  <div class="ctx-menu" id="ctxMenu" role="menu">
+    <button class="ctx-item ripple" data-ctx="open"><span class="ms">folder_open</span><span class="ctx-lbl">打开</span><span class="ctx-kbd">Enter</span></button>
+    <button class="ctx-item ripple" data-ctx="download"><span class="ms">download</span><span class="ctx-lbl">下载</span></button>
+    <div class="ctx-div" data-ctx-sep="1"></div>
+    <button class="ctx-item ripple" data-ctx="copy"><span class="ms">content_copy</span><span class="ctx-lbl">复制</span><span class="ctx-kbd">Ctrl+C</span></button>
+    <button class="ctx-item ripple" data-ctx="cut"><span class="ms">content_cut</span><span class="ctx-lbl">剪切</span><span class="ctx-kbd">Ctrl+X</span></button>
+    <button class="ctx-item ripple" data-ctx="paste"><span class="ms">content_paste</span><span class="ctx-lbl">粘贴</span><span class="ctx-kbd">Ctrl+V</span></button>
+    <div class="ctx-div" data-ctx-sep="2"></div>
+    <button class="ctx-item ripple" data-ctx="rename"><span class="ms">drive_file_rename_outline</span><span class="ctx-lbl">重命名</span><span class="ctx-kbd">F2</span></button>
+    <button class="ctx-item ripple" data-ctx="fav"><span class="ms" id="ctxFavIcon">star</span><span class="ctx-lbl" id="ctxFavLbl">添加到收藏夹</span></button>
+    <button class="ctx-item ripple" data-ctx="props"><span class="ms">info</span><span class="ctx-lbl">属性</span></button>
+    <div class="ctx-div" data-ctx-sep="3"></div>
+    <button class="ctx-item danger ripple" data-ctx="delete"><span class="ms">delete</span><span class="ctx-lbl">删除</span><span class="ctx-kbd">Del</span></button>
+  </div>
+
+  <!-- 7. 长文本可滚动协议弹窗 -->
+  <div class="dialog-wrap" id="dlgAgreement">
+    <div class="dialog wide">
+      <div class="dialog-title">用户协议</div>
+      <div class="dialog-body scroll">
+        <h4>【服务与使用规范】</h4>
+        <p>（1）本网页模板采用 Material Design 3 视觉与交互规范构建，适用于桌面端与移动端多尺寸响应式预览及二次开发。</p>
+        <p>（2）您可以在遵循对应开源许可的前提下，自由替换本模板中的色彩令牌、字体字重、图标集及页面数据结构。</p>
+        <p>（3）页面中展示的存储占用、模块版本号、下载进度及配置项均为本地模拟演示数据，不会向任何外部服务器上传您的本地信息。</p>
+        <h4>【隐私与数据说明】</h4>
+        <p>（1）主题模式、强调色选择及界面偏好仅在当前浏览器会话生效，不涉及第三方追踪或远程存储。</p>
+        <p>（2）在「图片反搜」示例页中通过本地选择器载入的图片仅在浏览器内存中生成预览，不会上传至网络。</p>
+        <p>（3）如基于本模板接入真实后端接口，请务必按照业务安全要求妥善管理身份凭证与跨域策略。</p>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-toast="已打开隐私权政策摘要">隐私权政策</button>
+        <span class="spacer"></span>
+        <button class="btn-text ripple" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar"></div>
+</div>
+
+<script src="./js/md3-core.js"></script>
+<script src="./js/demo-app.js"></script>
+</body>
+</html>

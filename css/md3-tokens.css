@@ -1,0 +1,323 @@
+/* ==========================================================================
+   1. Material Design 3 动态主题令牌 (9 套 Material You 配色 · 表面色自适应主题)
+   色板：青绿 teal / 蓝色 blue / 紫色 purple / 琥珀 amber / 绿色 green /
+         青色 cyan / 玫瑰 rose / 橙色 orange / 灰蓝 slate
+   ========================================================================== */
+:root {
+  /* 默认浅色 + 蓝色 (Blue) 动态表面 */
+  --md-bg: #F6F8FC;
+  --md-surface: #FFFFFF;
+  --md-surface-dim: #E9EEF6;
+  --md-surface-container-low: #EFF3FA;
+  --md-surface-container: #E6ECF5;
+  --md-surface-container-high: #EBF0F8;
+  --md-surface-container-highest: #DCE3EE;
+
+  --md-on-surface: #181C22;
+  --md-on-surface-variant: #5C6470;
+  --md-outline: #747C89;
+  --md-outline-variant: rgba(24, 28, 34, 0.10);
+  --md-divider: rgba(24, 28, 34, 0.08);
+
+  --md-primary: #2B5EA7;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D8E6FB;
+  --md-on-primary-container: #0D2D5E;
+  --md-primary-hover: rgba(43, 94, 167, 0.08);
+  --md-primary-soft: rgba(43, 94, 167, 0.15);
+
+  --md-scrim: rgba(0, 0, 0, 0.46);
+  --md-state-hover: rgba(24, 28, 34, 0.05);
+  --md-state-press: rgba(24, 28, 34, 0.10);
+  --md-snackbar-bg: #2B2F36;
+  --md-snackbar-fg: #F1F4F9;
+
+  /* 阴影 */
+  --md-shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --md-shadow-2: 0 3px 10px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+  --md-shadow-3: 0 8px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.08);
+  --md-shadow-4: 0 16px 40px rgba(0,0,0,0.22), 0 4px 12px rgba(0,0,0,0.10);
+
+  /* 圆角规范 */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* 动效曲线 */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  --bottom-safe: 0px;
+}
+
+/* 默认深色 + 蓝色 (Blue) 动态表面 */
+[data-theme="dark"] {
+  --md-bg: #111318;
+  --md-surface: #1B1E26;
+  --md-surface-dim: #15181F;
+  --md-surface-container-low: #181B22;
+  --md-surface-container: #232731;
+  --md-surface-container-high: #292E3A;
+  --md-surface-container-highest: #333947;
+
+  --md-on-surface: #E5E8F0;
+  --md-on-surface-variant: #A0A7B5;
+  --md-outline: #7E8694;
+  --md-outline-variant: rgba(229, 232, 240, 0.09);
+  --md-divider: rgba(229, 232, 240, 0.08);
+
+  --md-primary: #A8C7FA;
+  --md-on-primary: #062E6F;
+  --md-primary-container: #253A5C;
+  --md-on-primary-container: #D7E5FF;
+  --md-primary-hover: rgba(168, 199, 250, 0.10);
+  --md-primary-soft: rgba(168, 199, 250, 0.18);
+
+  --md-scrim: rgba(0, 0, 0, 0.62);
+  --md-state-hover: rgba(229, 232, 240, 0.06);
+  --md-state-press: rgba(229, 232, 240, 0.12);
+  --md-snackbar-bg: #E3E7EF;
+  --md-snackbar-fg: #181B22;
+
+  --md-shadow-1: 0 1px 3px rgba(0,0,0,0.34);
+  --md-shadow-2: 0 4px 12px rgba(0,0,0,0.44);
+  --md-shadow-3: 0 10px 28px rgba(0,0,0,0.56);
+  --md-shadow-4: 0 18px 44px rgba(0,0,0,0.68);
+}
+
+/* ---------- 1. 青绿 (Teal) ---------- */
+[data-accent="teal"] {
+  --md-bg: #F3F8F6; --md-surface: #FFFFFF; --md-surface-container-low: #ECF4F1;
+  --md-surface-container: #E2EEE9; --md-surface-container-high: #E7F1ED; --md-surface-container-highest: #D4E4DE;
+  --md-primary: #0F6B54; --md-on-primary: #FFFFFF;
+  --md-primary-container: #CBECE1; --md-on-primary-container: #04382A;
+  --md-primary-hover: rgba(15,107,84,0.08); --md-primary-soft: rgba(15,107,84,0.15);
+}
+[data-theme="dark"][data-accent="teal"] {
+  --md-bg: #0F1513; --md-surface: #18201E; --md-surface-container-low: #151C1A;
+  --md-surface-container: #202A27; --md-surface-container-high: #26322E; --md-surface-container-highest: #303E3A;
+  --md-primary: #8DD7B8; --md-on-primary: #00382A;
+  --md-primary-container: #1A483B; --md-on-primary-container: #C4F2DF;
+  --md-primary-hover: rgba(141,215,184,0.10); --md-primary-soft: rgba(141,215,184,0.18);
+}
+
+/* ---------- 2. 蓝色 (Blue - 已为默认，显式保留供切换) ---------- */
+[data-accent="blue"] {
+  --md-bg: #F6F8FC; --md-surface: #FFFFFF; --md-surface-container-low: #EFF3FA;
+  --md-surface-container: #E6ECF5; --md-surface-container-high: #EBF0F8; --md-surface-container-highest: #DCE3EE;
+  --md-primary: #2B5EA7; --md-on-primary: #FFFFFF;
+  --md-primary-container: #D8E6FB; --md-on-primary-container: #0D2D5E;
+  --md-primary-hover: rgba(43,94,167,0.08); --md-primary-soft: rgba(43,94,167,0.15);
+}
+[data-theme="dark"][data-accent="blue"] {
+  --md-bg: #111318; --md-surface: #1B1E26; --md-surface-container-low: #181B22;
+  --md-surface-container: #232731; --md-surface-container-high: #292E3A; --md-surface-container-highest: #333947;
+  --md-primary: #A8C7FA; --md-on-primary: #062E6F;
+  --md-primary-container: #253A5C; --md-on-primary-container: #D7E5FF;
+  --md-primary-hover: rgba(168,199,250,0.10); --md-primary-soft: rgba(168,199,250,0.18);
+}
+
+/* ---------- 3. 紫色 (Purple) ---------- */
+[data-accent="purple"] {
+  --md-bg: #F8F5FC; --md-surface: #FFFFFF; --md-surface-container-low: #F2ECF9;
+  --md-surface-container: #EAE2F4; --md-surface-container-high: #EFE8F7; --md-surface-container-highest: #DFD5EC;
+  --md-primary: #674799; --md-on-primary: #FFFFFF;
+  --md-primary-container: #E8DCFC; --md-on-primary-container: #2E1359;
+  --md-primary-hover: rgba(103,71,153,0.08); --md-primary-soft: rgba(103,71,153,0.15);
+}
+[data-theme="dark"][data-accent="purple"] {
+  --md-bg: #141218; --md-surface: #1F1C26; --md-surface-container-low: #1B1821;
+  --md-surface-container: #282431; --md-surface-container-high: #2F2B3A; --md-surface-container-highest: #3A3547;
+  --md-primary: #D5BBFC; --md-on-primary: #371A66;
+  --md-primary-container: #453166; --md-on-primary-container: #EFE4FF;
+  --md-primary-hover: rgba(213,187,252,0.10); --md-primary-soft: rgba(213,187,252,0.18);
+}
+
+/* ---------- 4. 琥珀 (Amber) ---------- */
+[data-accent="amber"] {
+  --md-bg: #FAF7F0; --md-surface: #FFFFFF; --md-surface-container-low: #F4EFE4;
+  --md-surface-container: #ECE6D8; --md-surface-container-high: #F0EAE0; --md-surface-container-highest: #E2DAC9;
+  --md-primary: #825A0E; --md-on-primary: #FFFFFF;
+  --md-primary-container: #F7E2B5; --md-on-primary-container: #422B00;
+  --md-primary-hover: rgba(130,90,14,0.08); --md-primary-soft: rgba(130,90,14,0.15);
+}
+[data-theme="dark"][data-accent="amber"] {
+  --md-bg: #15130E; --md-surface: #201D16; --md-surface-container-low: #1C1913;
+  --md-surface-container: #2A261D; --md-surface-container-high: #322D23; --md-surface-container-highest: #3D372B;
+  --md-primary: #F0BE5C; --md-on-primary: #422C00;
+  --md-primary-container: #513D16; --md-on-primary-container: #FDE4B2;
+  --md-primary-hover: rgba(240,190,92,0.10); --md-primary-soft: rgba(240,190,92,0.18);
+}
+
+/* ---------- 5. 绿色 (Green) ---------- */
+[data-accent="green"] {
+  --md-bg: #F4F8F2; --md-surface: #FFFFFF; --md-surface-container-low: #EDF4EA;
+  --md-surface-container: #E4EDE0; --md-surface-container-high: #E9F0E6; --md-surface-container-highest: #D7E3D2;
+  --md-primary: #3A692C; --md-on-primary: #FFFFFF;
+  --md-primary-container: #D3ECC8; --md-on-primary-container: #12360A;
+  --md-primary-hover: rgba(58,105,44,0.08); --md-primary-soft: rgba(58,105,44,0.15);
+}
+[data-theme="dark"][data-accent="green"] {
+  --md-bg: #111510; --md-surface: #1B2019; --md-surface-container-low: #171C16;
+  --md-surface-container: #232A21; --md-surface-container-high: #2A3227; --md-surface-container-highest: #343E31;
+  --md-primary: #A1D48A; --md-on-primary: #143809;
+  --md-primary-container: #2B4822; --md-on-primary-container: #CEF1BF;
+  --md-primary-hover: rgba(161,212,138,0.10); --md-primary-soft: rgba(161,212,138,0.18);
+}
+
+/* ---------- 10. 早苗 (Sanae) ---------- */
+[data-accent="sanae"] {
+  --md-bg: #F5F9EE; --md-surface: #FFFFFF; --md-surface-container-low: #EEF4E5;
+  --md-surface-container: #E5EED9; --md-surface-container-high: #EAF2DF; --md-surface-container-highest: #D9E5C9;
+  --md-primary: #4E8F1F; --md-on-primary: #FFFFFF;
+  --md-primary-container: #D3F2A8; --md-on-primary-container: #153600;
+  --md-primary-hover: rgba(78,143,31,0.09); --md-primary-soft: rgba(78,143,31,0.16);
+}
+[data-theme="dark"][data-accent="sanae"] {
+  --md-bg: #131610; --md-surface: #1D2118; --md-surface-container-low: #191D15;
+  --md-surface-container: #24291E; --md-surface-container-high: #2B3124; --md-surface-container-highest: #363D2D;
+  --md-primary: #A6DB6B; --md-on-primary: #1A3700;
+  --md-primary-container: #355718; --md-on-primary-container: #D4F4A9;
+  --md-primary-hover: rgba(166,219,107,0.11); --md-primary-soft: rgba(166,219,107,0.19);
+}
+
+/* ---------- 6. 青色 (Cyan) ---------- */
+[data-accent="cyan"] {
+  --md-bg: #F2F8FA; --md-surface: #FFFFFF; --md-surface-container-low: #EAF4F7;
+  --md-surface-container: #DFEEF2; --md-surface-container-high: #E5F1F5; --md-surface-container-highest: #D0E4EA;
+  --md-primary: #0B6A7A; --md-on-primary: #FFFFFF;
+  --md-primary-container: #C6ECF3; --md-on-primary-container: #00363F;
+  --md-primary-hover: rgba(11,106,122,0.08); --md-primary-soft: rgba(11,106,122,0.15);
+}
+[data-theme="dark"][data-accent="cyan"] {
+  --md-bg: #0E1517; --md-surface: #172023; --md-surface-container-low: #141C1F;
+  --md-surface-container: #1F2A2E; --md-surface-container-high: #253237; --md-surface-container-highest: #2F3E44;
+  --md-primary: #80D4DF; --md-on-primary: #00363E;
+  --md-primary-container: #17464F; --md-on-primary-container: #BCEFF6;
+  --md-primary-hover: rgba(128,212,223,0.10); --md-primary-soft: rgba(128,212,223,0.18);
+}
+
+/* ---------- 7. 玫瑰 (Rose) ---------- */
+[data-accent="rose"] {
+  --md-bg: #FBF4F6; --md-surface: #FFFFFF; --md-surface-container-low: #F6ECEF;
+  --md-surface-container: #EFE2E6; --md-surface-container-high: #F3E7EB; --md-surface-container-highest: #E6D4DA;
+  --md-primary: #933354; --md-on-primary: #FFFFFF;
+  --md-primary-container: #FAD9E3; --md-on-primary-container: #520D27;
+  --md-primary-hover: rgba(147,51,84,0.08); --md-primary-soft: rgba(147,51,84,0.15);
+}
+[data-theme="dark"][data-accent="rose"] {
+  --md-bg: #181114; --md-surface: #231A1E; --md-surface-container-low: #1F171A;
+  --md-surface-container: #2D2227; --md-surface-container-high: #36292F; --md-surface-container-highest: #42333A;
+  --md-primary: #F7B1C8; --md-on-primary: #57112A;
+  --md-primary-container: #5A283B; --md-on-primary-container: #FFD9E4;
+  --md-primary-hover: rgba(247,177,200,0.10); --md-primary-soft: rgba(247,177,200,0.18);
+}
+
+/* ---------- 8. 橙色 (Orange / 陶土) ---------- */
+[data-accent="orange"] {
+  --md-bg: #FAF6F1; --md-surface: #FFFFFF; --md-surface-container-low: #F4EEE7;
+  --md-surface-container: #ECE5DC; --md-surface-container-high: #F0EAE2; --md-surface-container-highest: #E2D9CE;
+  --md-primary: #92431E; --md-on-primary: #FFFFFF;
+  --md-primary-container: #F5DDD0; --md-on-primary-container: #552006;
+  --md-primary-hover: rgba(146,67,30,0.08); --md-primary-soft: rgba(146,67,30,0.15);
+}
+[data-theme="dark"][data-accent="orange"] {
+  --md-bg: #15120F; --md-surface: #201C18; --md-surface-container-low: #1C1815;
+  --md-surface-container: #2A251F; --md-surface-container-high: #322C25; --md-surface-container-highest: #3D362E;
+  --md-primary: #F7B286; --md-on-primary: #502004;
+  --md-primary-container: #54321E; --md-on-primary-container: #FFDBC6;
+  --md-primary-hover: rgba(247,178,134,0.10); --md-primary-soft: rgba(247,178,134,0.18);
+}
+
+/* ---------- 9. 灰蓝 (Slate) ---------- */
+[data-accent="slate"] {
+  --md-bg: #F5F7FA; --md-surface: #FFFFFF; --md-surface-container-low: #EEF1F6;
+  --md-surface-container: #E5E9F0; --md-surface-container-high: #EAEFF5; --md-surface-container-highest: #D9DFE9;
+  --md-primary: #455D7A; --md-on-primary: #FFFFFF;
+  --md-primary-container: #D8E3F0; --md-on-primary-container: #1A2D42;
+  --md-primary-hover: rgba(69,93,122,0.08); --md-primary-soft: rgba(69,93,122,0.15);
+}
+[data-theme="dark"][data-accent="slate"] {
+  --md-bg: #121417; --md-surface: #1C1F24; --md-surface-container-low: #181B20;
+  --md-surface-container: #24282F; --md-surface-container-high: #2B3038; --md-surface-container-highest: #353B45;
+  --md-primary: #B7CAE0; --md-on-primary: #1A2F45;
+  --md-primary-container: #2E3D4F; --md-on-primary-container: #DCE8F7;
+  --md-primary-hover: rgba(183,202,224,0.10); --md-primary-soft: rgba(183,202,224,0.18);
+}
+
+/* ==========================================================================
+   2. 旧版主题令牌 (经典 Material Design 1/2 风格，兼容全部新功能与深浅模式)
+   ========================================================================== */
+[data-ui="classic"] {
+  --md-bg: #FAFAFA;
+  --md-surface: #FFFFFF;
+  --md-surface-dim: #EEEEEE;
+  --md-surface-container-low: #F5F5F5;
+  --md-surface-container: #EEEEEE;
+  --md-surface-container-high: #FFFFFF;
+  --md-surface-container-highest: #E0E0E0;
+
+  --md-on-surface: #212121;
+  --md-on-surface-variant: #757575;
+  --md-outline: #9E9E9E;
+  --md-outline-variant: #E0E0E0;
+  --md-divider: #E0E0E0;
+
+  --classic-appbar: #2B2B2B;
+  --classic-appbar-fg: #FFFFFF;
+  --classic-icon-bg: #2B2B2B;
+  --classic-icon-fg: #FFFFFF;
+
+  --md-shadow-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --md-shadow-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+  --md-shadow-3: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+  --md-shadow-4: 0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+}
+
+[data-ui="classic"][data-theme="dark"] {
+  --md-bg: #121212;
+  --md-surface: #242424;
+  --md-surface-dim: #1A1A1A;
+  --md-surface-container-low: #1C1C1C;
+  --md-surface-container: #2A2A2A;
+  --md-surface-container-high: #2C2C2C;
+  --md-surface-container-highest: #383838;
+
+  --md-on-surface: #E6E6E6;
+  --md-on-surface-variant: #9E9E9E;
+  --md-outline: #757575;
+  --md-outline-variant: #333333;
+  --md-divider: #333333;
+
+  --classic-appbar: #1E1E1E;
+  --classic-appbar-fg: #FFFFFF;
+  --classic-icon-bg: #E0E0E0;
+  --classic-icon-fg: #1E1E1E;
+}
+
+/* 旧版主题在默认蓝色下还原经典 #2196F3 Material Blue */
+[data-ui="classic"][data-accent="blue"] {
+  --md-primary: #2196F3;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: rgba(33, 150, 243, 0.14);
+  --md-on-primary-container: #1565C0;
+  --md-primary-hover: rgba(33, 150, 243, 0.08);
+  --md-primary-soft: rgba(33, 150, 243, 0.16);
+}
+[data-ui="classic"][data-theme="dark"][data-accent="blue"] {
+  --md-primary: #64B5F6;
+  --md-on-primary: #0D2942;
+  --md-primary-container: rgba(100, 181, 246, 0.18);
+  --md-on-primary-container: #BBDEFB;
+  --md-primary-hover: rgba(100, 181, 246, 0.10);
+  --md-primary-soft: rgba(100, 181, 246, 0.20);
+}

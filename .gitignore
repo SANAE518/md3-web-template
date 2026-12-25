@@ -1,0 +1,4 @@
+# 忽略本地大媒体样例目录（含超过 GitHub 100MB 单文件限制的视频，仅保留在本地）
+files template/
+.DS_Store
+Thumbs.db

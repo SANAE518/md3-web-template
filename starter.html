@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="blue" data-ui="md3">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD3 空白起步模板</title>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./css/md3-tokens.css">
+<link rel="stylesheet" href="./css/md3-components.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 顶部应用栏 -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn ripple" id="btnMenu" aria-label="打开侧边栏"><span class="ms">menu</span></button>
+    <div class="topbar-titles">
+      <div class="topbar-title">我的 MD3 应用</div>
+      <div class="topbar-sub">离线可用 · 极简起步模板</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn ripple" id="btnThemeTop" title="切换深浅主题"><span class="ms" id="themeTopIcon">dark_mode</span></button>
+      <button class="icon-btn ripple" id="btnMore" aria-label="更多"><span class="ms">more_horiz</span></button>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="content">
+    <section class="page active" id="page-home">
+      <div class="wrap">
+        <div class="sec-label">外观</div>
+        <div class="group-card">
+          <div class="card-acc-head ripple" data-card-collapse="starterThemeBody">
+            <span class="ms acc-ico">palette</span>
+            <div class="g-text">
+              <div class="g-title">主题</div>
+              <div class="g-sub" id="themeCardSub">浅色 · 蓝色</div>
+            </div>
+            <span class="ms acc-chev">expand_less</span>
+          </div>
+          <div class="card-acc-body" id="starterThemeBody">
+            <div class="chip-row" style="margin-bottom:12px">
+              <button class="chip selected ripple" data-set-ui="md3"><span class="ms chk">check</span>默认主题</button>
+              <button class="chip ripple" data-set-ui="classic"><span class="ms chk">check</span>旧版主题</button>
+            </div>
+            <div class="chip-row">
+              <button class="chip ripple" data-set-theme="system"><span class="ms chk">check</span>跟随系统</button>
+              <button class="chip selected ripple" data-set-theme="light"><span class="ms chk">check</span>浅色</button>
+              <button class="chip ripple" data-set-theme="dark"><span class="ms chk">check</span>深色</button>
+            </div>
+            <div class="tri-swatch-grid">
+              <button class="tri-swatch" data-set-accent="teal"><span class="tri-wheel" style="--c-top:#8DD7B8;--c-bl:#0B5C47;--c-br:#355666"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">青绿</span></button>
+              <button class="tri-swatch active" data-set-accent="blue"><span class="tri-wheel" style="--c-top:#A8C7FA;--c-bl:#1E4E8C;--c-br:#58496B"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">蓝色</span></button>
+              <button class="tri-swatch" data-set-accent="purple"><span class="tri-wheel" style="--c-top:#D5BBFC;--c-bl:#5E3B94;--c-br:#733952"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">紫色</span></button>
+              <button class="tri-swatch" data-set-accent="amber"><span class="tri-wheel" style="--c-top:#F0BE5C;--c-bl:#6D4B06;--c-br:#3B5439"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">琥珀</span></button>
+              <button class="tri-swatch" data-set-accent="green"><span class="tri-wheel" style="--c-top:#A1D48A;--c-bl:#2E5A1E;--c-br:#0F5856"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">绿色</span></button>
+              <button class="tri-swatch" data-set-accent="sanae"><span class="tri-wheel" style="--c-top:#A6DB6B;--c-bl:#4E8F1F;--c-br:#355718"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">早苗</span></button>
+              <button class="tri-swatch" data-set-accent="cyan"><span class="tri-wheel" style="--c-top:#80D4DF;--c-bl:#075866;--c-br:#3A4F75"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">青色</span></button>
+              <button class="tri-swatch" data-set-accent="rose"><span class="tri-wheel" style="--c-top:#F7B1C8;--c-bl:#832948;--c-br:#6B4A32"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">玫瑰</span></button>
+              <button class="tri-swatch" data-set-accent="orange"><span class="tri-wheel" style="--c-top:#F7B286;--c-bl:#813A0F;--c-br:#57521B"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">橙色</span></button>
+              <button class="tri-swatch" data-set-accent="slate"><span class="tri-wheel" style="--c-top:#B7CAE0;--c-bl:#374E6B;--c-br:#544766"><span class="tri-chk"><span class="ms">check</span></span></span><span class="tri-lbl">灰蓝</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-label">常用组件示例</div>
+        <div class="group-card">
+          <div class="g-row ripple">
+            <div class="g-icon"><span class="ms">notifications</span></div>
+            <div class="g-text"><div class="g-title">示例开关项</div><div class="g-sub">点击整行即可切换开关状态</div></div>
+            <label class="md-switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+          </div>
+          <div class="g-row ripple" data-dialog="dlgSample">
+            <div class="g-icon"><span class="ms">dialogs</span></div>
+            <div class="g-text"><div class="g-title">打开示例对话框</div><div class="g-sub">28px 圆角模态框与轮廓输入框</div></div>
+            <span class="ms g-chev">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 侧边滑出抽屉（图三 Gmail 风格 + 折叠分组 + 底部随滚区） -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-brand"><b>MD3 Starter</b></div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-item ripple active" data-toast="当前位于首页"><span class="ms">inbox</span><span class="drawer-item-title">首页</span><span class="drawer-count">1</span></div>
+      <div class="drawer-item ripple" onclick="location.href='./index.html'"><span class="ms">apps</span><span class="drawer-item-title">完整组件演示</span><span class="drawer-pill-badge blue">15 页</span></div>
+      <div class="drawer-sec" data-collapse="grpMain">所有分类 <span class="ms">expand_less</span></div>
+      <div class="drawer-grp" id="grpMain">
+        <div class="drawer-item ripple" data-dialog="dlgSample"><span class="ms">dialogs</span><span class="drawer-item-title">示例弹窗</span></div>
+      </div>
+      <div class="drawer-div"></div>
+      <div class="drawer-item ripple" data-dialog="dlgSample"><span class="ms">settings</span><span class="drawer-item-title">设置</span></div>
+      <div class="drawer-item ripple" data-toast="特别鸣谢"><span class="ms">group</span><span class="drawer-item-title">特别鸣谢</span></div>
+      <div class="drawer-item ripple" data-toast="MD3 Starter v2.2"><span class="ms">help</span><span class="drawer-item-title">帮助与反馈</span></div>
+    </div>
+  </aside>
+
+  <!-- 右上角极简 MD3 更多菜单 -->
+  <div class="menu-cover" id="menuCover"></div>
+  <div class="overflow-menu" id="overflowMenu">
+    <button class="om-item ripple" id="btnToggleUiMenu">切换旧版主题</button>
+    <button class="om-item ripple" data-toast="刷新完成">刷新</button>
+    <button class="om-item ripple" data-dialog="dlgSample">示例弹窗</button>
+  </div>
+
+  <!-- 示例弹窗 -->
+  <div class="dialog-wrap" id="dlgSample">
+    <div class="dialog">
+      <div class="dialog-title">新建条目</div>
+      <div class="dialog-body">
+        <div class="outlined-field" style="margin-top:8px"><input id="sampleInp" type="text"><label for="sampleInp">名称</label></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-text ripple" data-close>取消</button>
+        <button class="btn-text ripple" id="btnSampleOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar"></div>
+</div>
+
+<script src="./js/md3-core.js"></script>
+<script>
+  MD3.$("#btnMenu").onclick = () => MD3.toggleDrawer(true);
+  MD3.$("#btnSampleOk").onclick = () => {
+    MD3.closeAllModals();
+    MD3.toast(`已提交：${MD3.$("#sampleInp").value || "未命名"}`);
+  };
+</script>
+</body>
+</html>
